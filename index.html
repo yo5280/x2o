@@ -46,6 +46,9 @@
   }
   textarea:focus{border-color:rgba(108,140,255,.6)}
   .out{margin-top:18px}
+  .actions{display:flex;justify-content:center;gap:12px;margin-top:16px}
+  .btn-ghost{background:none;border:1px solid var(--line);color:var(--muted);padding:9px 20px;border-radius:999px;cursor:pointer;font-size:14px;transition:.15s}
+  .btn-ghost:hover{color:var(--text);border-color:rgba(255,255,255,.25)}
   .hint{font-size:13px;color:var(--muted);margin-top:10px;text-align:center}
   @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 </style>
@@ -74,6 +77,9 @@
       <label for="outputBox">输出</label>
       <textarea id="outputBox" readonly placeholder="转换结果会显示在这里"></textarea>
     </div>
+    <div class="actions">
+      <button class="btn-ghost" id="clearBtn">清空</button>
+    </div>
     <p class="hint">实时转换 · 输入即出结果</p>
   </section>
 
@@ -96,6 +102,13 @@
   document.getElementById('backBtn').onclick = () => {
     app.style.display  = 'none';
     home.style.display = 'block';
+  };
+
+  // 清空：输入、输出一并清空并聚焦
+  document.getElementById('clearBtn').onclick = () => {
+    inputBox.value = '';
+    outputBox.value = '';
+    inputBox.focus();
   };
 
   // 核心规则：x→o，X→O，其余字符（含空格）原样保留
